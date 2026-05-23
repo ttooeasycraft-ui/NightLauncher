@@ -1,45 +1,59 @@
-# [Project name]
+# NightLauncher
 
-_Replace the heading above with the project's name, and this line with one sentence describing what this app does for users._
+A Minecraft Java Edition launcher for Android — play without a paid account, with Forge, Fabric, and mod support.
 
 ## Run & Operate
 
+- `pnpm --filter @workspace/nightlauncher run dev` — run the Expo dev server
 - `pnpm --filter @workspace/api-server run dev` — run the API server (port 5000)
 - `pnpm run typecheck` — full typecheck across all packages
-- `pnpm run build` — typecheck + build all packages
-- `pnpm --filter @workspace/api-spec run codegen` — regenerate API hooks and Zod schemas from the OpenAPI spec
-- `pnpm --filter @workspace/db run push` — push DB schema changes (dev only)
-- Required env: `DATABASE_URL` — Postgres connection string
+- Scan the QR code in Expo Go (Android) to test on a real device
 
 ## Stack
 
 - pnpm workspaces, Node.js 24, TypeScript 5.9
-- API: Express 5
-- DB: PostgreSQL + Drizzle ORM
-- Validation: Zod (`zod/v4`), `drizzle-zod`
-- API codegen: Orval (from OpenAPI spec)
-- Build: esbuild (CJS bundle)
+- Mobile: Expo + React Native (Expo Router)
+- State: React Context + AsyncStorage (no backend DB needed)
+- Icons: @expo/vector-icons (Feather + MaterialCommunityIcons)
+- API: Express 5 (backend, not used by launcher)
 
 ## Where things live
 
-_Populate as you build — short repo map plus pointers to the source-of-truth file for DB schema, API contracts, theme files, etc._
+- `artifacts/nightlauncher/` — the Expo mobile app
+- `artifacts/nightlauncher/app/(tabs)/` — all 5 screens (Home, Versions, Mods, Profiles, Settings)
+- `artifacts/nightlauncher/context/LauncherContext.tsx` — shared app state (profiles, mods, versions, settings)
+- `artifacts/nightlauncher/constants/colors.ts` — NightLauncher color palette
+- `artifacts/nightlauncher/assets/images/icon.png` — NightLauncher icon
 
 ## Architecture decisions
 
-_Populate as you build — non-obvious choices a reader couldn't infer from the code (3-5 bullets)._
+- Frontend-only: all data stored in AsyncStorage — no DB needed for a launcher
+- LauncherContext holds all state: profiles, mods, selected version, mod loader, settings
+- Dark theme forced (userInterfaceStyle: "dark"), splash background #0A0A0A
+- Tab navigation with 5 sections matching the launcher feature set
+- MC version list hardcoded with 27 versions (release, snapshot, beta, alpha)
 
 ## Product
 
-_Describe the high-level user-facing capabilities of this app once they exist._
+- **Home**: play button with animated glow, active profile, selected version, stats
+- **Versions**: browse all Minecraft versions, filter by type, install/uninstall
+- **Mods**: Forge/Fabric/Vanilla mod loader selector, add/remove/toggle mods
+- **Profiles**: offline profiles with custom username (no Microsoft account needed)
+- **Settings**: RAM allocation (512MB–8GB), Java args, game directory, behavior toggles
 
 ## User preferences
 
-_Populate as you build — explicit user instructions worth remembering across sessions._
+- Language: Portuguese (Brazilian)
+- Colors: primary #7B00D4, secondary #2D0057, background #0A0A0A
+- App name: NightLauncher
 
 ## Gotchas
 
-_Populate as you build — sharp edges, "always run X before Y" rules._
+- Expo runs on $REPLIT_EXPO_DEV_DOMAIN — scan QR in Expo Go to test on Android device
+- Google Play publishing is not currently supported on Replit (iOS App Store only via Expo Launch)
+- Do not use the 'uuid' package — use Date.now().toString() + Math.random() instead
 
 ## Pointers
 
-- See the `pnpm-workspace` skill for workspace structure, TypeScript setup, and package details
+- See the `pnpm-workspace` skill for workspace structure
+- See the `expo` skill for mobile development guidelines
